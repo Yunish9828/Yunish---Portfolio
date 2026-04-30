@@ -1,0 +1,416 @@
+/* RESET & VARIABLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: default; /* We will add pointer cursor to links only */
+}
+
+:root {
+  --bg: #050508;
+  --bg2: #0c0c12;
+  --text: #ffffff;
+  --muted: #9494b8;
+  --accent: #7c6dfa;
+  --accent2: #4fd1c7;
+  --border: rgba(255, 255, 255, 0.05);
+  --card: rgba(255, 255, 255, 0.02);
+  --glass: rgba(124, 109, 250, 0.03);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Mono', monospace;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* CUSTOM SELECTION */
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* SHARED COMPONENTS */
+.btn, a, .skill-card, .project-card {
+  cursor: pointer;
+}
+
+/* NAV - Elevated with Blur */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.5rem 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(5, 5, 8, 0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -1px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.nav-logo span {
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 15px rgba(124, 109, 250, 0.5);
+}
+
+/* HERO SECTION - The "Wow" Factor */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 10%;
+  position: relative;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+  width: 100%;
+}
+
+.hero-content {
+  flex: 1;
+  z-index: 10;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: var(--glass);
+  border: 1px solid rgba(124, 109, 250, 0.2);
+  color: var(--accent);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent2);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent2);
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  margin-bottom: 2rem;
+  letter-spacing: -2px;
+}
+
+.role {
+  display: block;
+  background: linear-gradient(to right, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-top: 10px;
+}
+
+.hero-desc {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 450px;
+  margin-bottom: 3rem;
+}
+
+/* BUTTONS - Redesigned */
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.btn {
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 10px 30px rgba(124, 109, 250, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(124, 109, 250, 0.4);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--muted);
+}
+
+/* HERO VISUAL - Image Styling */
+.hero-visual {
+  flex: 0.8;
+  position: relative;
+}
+
+.photo-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 4/5;
+  background: var(--bg2);
+  border-radius: 40px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 30px;
+  filter: grayscale(100%) brightness(0.8);
+  transition: 0.5s ease;
+}
+
+.photo-wrapper:hover img {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.05);
+}
+
+.photo-glow {
+  position: absolute;
+  top: -20%;
+  right: -20%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--accent), transparent 70%);
+  opacity: 0.2;
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+/* SECTION HEADINGS */
+section {
+  padding: 10rem 10%;
+}
+
+.section-label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 4rem;
+}
+
+/* SKILLS - Modern Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  border-radius: 24px;
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, transparent, rgba(124, 109, 250, 0.05));
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.skill-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-10px);
+}
+
+.skill-card:hover::after {
+  opacity: 1;
+}
+
+/* PROJECTS - Layout */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 3rem;
+  border-radius: 32px;
+  transition: 0.4s;
+}
+
+.project-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.project-card p {
+  color: var(--muted);
+}
+
+.project-card:hover {
+  background: var(--card);
+  border-color: rgba(124, 109, 250, 0.3);
+}
+
+/* CONTACT SECTION */
+.contact-links {
+  display: grid;
+  gap: 1rem;
+  max-width: 500px;
+}
+
+.contact-link {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.contact-link:hover {
+  border-color: var(--accent2);
+  padding-left: 2.5rem;
+  background: rgba(79, 209, 199, 0.05);
+}
+
+/* FOOTER */
+footer {
+  padding: 4rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 8rem;
+  }
+  
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .photo-wrapper {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+/* Update this to keep the image colorful */
+.photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  /* Removed grayscale and added a touch more contrast and saturation */
+  filter: contrast(1.1) saturate(1.1); 
+  transition: transform 0.3s ease, filter 0.3s ease; /* Maintain movement transition */
+}
+
+/* Updated hover state for the image */
+.photo-wrapper:hover img {
+  /* Removed grayscale change; it stays colorful but pops slightly */
+  filter: contrast(1.15) saturate(1.2); 
+  transform: scale(1.02); /* Very subtle zoom for interaction */
+}
