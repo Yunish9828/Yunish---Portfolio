@@ -4,37 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yunish — Portfolio</title>
+    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <!-- Link to external CSS -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
 <nav>
-    <a href="#" class="nav-logo"><span>/</span>YUNISH</a>
+    <a href="#" class="nav-logo"><span>.</span>YUNISH</a>
     <ul class="nav-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Work</a></li>
         <li><a href="#contact">Contact</a></li>
+        <!-- CV Button in Nav -->
+        <li><a href="Yunish_Shrestha_CV.pdf" target="_blank" class="nav-cv-btn">CV <i class="fa-solid fa-download"></i></a></li>
     </ul>
 </nav>
-
 <section class="hero">
     <div class="hero-grid"></div>
     <div class="hero-container">
         <div class="hero-content">
-            <div class="hero-badge">Available for Internships 2026</div>
+            <div class="hero-badge">Available for Internships </div>
             <h1>
                 Yunish Shrestha
-                <span class="role">CSIT Student & Developer</span>
+                <span class="role">IT student</span>
+                <span class="status-subtext">Learning everyday</span>
             </h1>
             <p class="hero-desc">
-                Passionate about full-stack development, algorithms, and building real-world software solutions.
+                Currently studying IT and exploring various fields while developing practical skills step by step.
             </p>
             <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-outline">Let's Talk</a>
-            </div>
+    <!-- Primary Action -->
+    <a href="#projects" class="btn btn-primary">
+        <i class="fa-solid fa- rocket" style="margin-right: 8px;"></i> View Projects
+    </a>
+
+    <!-- Tertiary Action (Contact) -->
+    <a href="#contact" class="btn btn-text">
+        Let's Talk <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+    </a>
+
+    <!-- Secondary Action (CV/PDF) -->
+    <a href="CV.pdf" target="_blank" class="btn btn-outline">
+        Download CV <i class="fa-solid fa-file-pdf" style="margin-left: 8px;"></i>
+    </a>
+
+    
+</div>
         </div>
 
         <div class="hero-visual">
@@ -49,26 +67,60 @@
 <section id="about">
     <div class="section-label">01. Discovery</div>
     <div class="section-title">Beyond the Code</div>
-    <div class="about-text">
-        Currently pursuing my CSIT degree, I specialize in building scalable web applications. My philosophy is simple: **Code is poetry when written with purpose.** I don't just build websites; I solve problems with a focus on speed, accessibility, and high-performance design.
+    
+    <div class="about-grid">
+        <!-- Main Story Card -->
+        <div class="about-card main-story">
+            <h3>The Journey</h3>
+            <p>Currently pursuing my CSIT degree, I’m interested in technology and how it can be used to make life easier. I enjoy learning, experimenting, and improving myself along the way. I try to keep things simple, clear, and meaningful in whatever I do.</p>
+        </div>
+
+        <!-- Volunteering Card -->
+        <div class="about-card highlight-card">
+            <div class="card-icon"><i class="fa-solid fa-users-rays"></i></div>
+            <h4>Community</h4>
+            <p>Volunteered at <strong>DWIT Job Fair 2026</strong>, helping bridge the gap between students and industry leaders.</p>
+        </div>
+
+        <!-- Workshop/Creative Card -->
+        <div class="about-card highlight-card">
+            <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h4>Creative Edge</h4>
+            <p>From <strong>Blender 3D</strong> to <strong>Camera Handling</strong>, I explore visual mediums to enhance my digital products.</p>
+        </div>
+
+        <!-- Tech Pulse Card -->
+        <div class="about-card mini-card">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Learning Rust & EDA</span>
+        </div>
+        
+        <div class="about-card mini-card">
+            <i class="fa-solid fa-code-branch"></i>
+            <span>Git & Version Control</span>
+        </div>
     </div>
 </section>
 
-<section id="skills" class="skills-bg">
+<section id="skills">
     <div class="section-label">02. Expertise</div>
-    <div class="section-title">Technical Stack</div>
+    <div class="section-title">Technical Stack & Learning</div>
     <div class="skills-grid">
         <div class="skill-card">
-            <h4>Frontend</h4>
-            <p>React.js, Tailwind, Next.js, Framer Motion</p>
+            <h4>Core Development</h4>
+            <p>C Programming, Java, Python, MySQL</p>
         </div>
         <div class="skill-card">
-            <h4>Backend</h4>
-            <p>Node.js, Express, Python, Java</p>
+            <h4>Web & Low-Code</h4>
+            <p>HTML5, CSS3, JavaScript, Google AppSheet</p>
         </div>
         <div class="skill-card">
-            <h4>Database</h4>
-            <p>PostgreSQL, MongoDB, MySQL</p>
+            <h4>Design & Creative</h4>
+            <p>UI/UX Design, Graphics Design Basics, Blender</p>
+        </div>
+        <div class="skill-card">
+            <h4>Workshops & Tools</h4>
+            <p>Git/GitHub, EDA, Rust, Chatbot Dev, Camera Handling</p>
         </div>
     </div>
 </section>
@@ -77,24 +129,104 @@
     <div class="section-label">03. Showcase</div>
     <div class="section-title">Featured Projects</div>
     <div class="projects-grid">
-        <div class="project-card">
-            <h3>Student Hub</h3>
-            <p>A full-stack management ecosystem featuring real-time analytics and attendance tracking.</p>
-        </div>
-        <div class="project-card">
-            <h3>VisualSort</h3>
-            <p>Educational tool mapping complex algorithms into beautiful, interactive data visualizations.</p>
-        </div>
+        <!-- Project 1: Data Analysis -->
+        <a href="DataAnalysis.html" class="project-card-link">
+            <div class="project-card">
+                <div class="project-tag">Python & Pandas</div>
+                <h3>COVID-19 Data Analysis</h3>
+                <p>Utilized Jupyter Notebook to perform Exploratory Data Analysis (EDA) on global pandemic datasets...</p>
+                <span class="view-project">View Project Details →</span>
+            </div>
+        </a>
+
+        <!-- Project 2: Farming App -->
+        <a href="Appsheet.html" class="project-card-link">
+            <div class="project-card">
+                <div class="project-tag">Google AppSheet</div>
+                <h3>Agri-Data Recorder</h3>
+                <p>Designed and deployed a mobile application specifically for recording farming activities...</p>
+                <span class="view-project">View Project Details →</span>
+            </div>
+        </a>
+
+        <!-- Project 3: Portfolio Website -->
+        <a href="project-portfolio.html" class="project-card-link">
+            <div class="project-card">
+                <div class="project-tag">HTML & CSS</div>
+                <h3>Personal Portfolio</h3>
+                <p>A high-performance personal website featuring glassmorphism, responsive design, and modern typography...</p>
+                <span class="view-project">View Project Details →</span>
+            </div>
+        </a>
+
+        <!-- Project 4: Harverse -->
+<a href="Harverse.html" class="project-card-link">
+    <div class="project-card">
+        <div class="project-tag">Wix Design & Branding</div>
+        <h3>Harverse.co</h3>
+        <p>A professional web platform designed and deployed using Wix, focusing on high-end branding and seamless user experience.</p>
+        <span class="view-project">View Project Details →</span>
+    </div>
+</a>
     </div>
 </section>
-
 <section id="contact">
     <div class="section-label">04. Connection</div>
     <div class="section-title">Start a Conversation</div>
-    <div class="contact-links">
-        <a href="yunistha2019@gmail.com" class="contact-link">Email <span>→</span></a>
-        <a href="https://github.com/Yunish9828" class="contact-link">GitHub <span>→</span></a>
-        <a href="https://www.linkedin.com/in/yunish-shrestha-175411309/" class="contact-link">LinkedIn <span>→</span></a>
+    
+    <div class="contact-grid-main">
+        <!-- Left Side: Social Links -->
+        <div class="contact-links-container">
+            <a href="mailto:yunistha2019@gmail.com" class="contact-link">
+                <div class="link-left">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>Email</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="https://linkedin.com/in/yunish-shrestha-175411309/" target="_blank" class="contact-link">
+                <div class="link-left">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    <span>LinkedIn</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="https://github.com/Yunish9828" target="_blank" class="contact-link">
+                <div class="link-left">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="#" target="_blank" class="contact-link">
+                <div class="link-left">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="#" target="_blank" class="contact-link">
+                <div class="link-left">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <!-- Right Side: Contact Card -->
+        <div class="contact-status-card">
+            <div class="status-header">
+                <div class="status-dot"></div>
+                <span>Currently in Kathmandu, Nepal</span>
+            </div>
+            <h3>Let's build something together.</h3>
+            <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.</p>
+            <div class="contact-info-footer">
+                <p>Local Time: <span id="local-time">--:--</span></p>
+                <a href="mailto:yunistha2019@gmail.com" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Send a Quick Message</a>
+            </div>
+        </div>
     </div>
 </section>
 
